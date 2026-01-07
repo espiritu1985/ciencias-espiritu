@@ -1,86 +1,123 @@
 /* root/css/tipografia.css */
 
 /* 1. IMPORTACIÓN DE FUENTES */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
 
-/* 2. ESTILOS GLOBALES DEL INDEX (Texto Blanco) */
-/* Usamos un selector más específico para que el blanco NO afecte a las lecciones */
-body.index-page .main-title {
+/* ==========================================================================
+   2. ESTILOS ESPECÍFICOS PARA EL INDEX (Página Principal)
+   ========================================================================== */
+
+/* Título de Bienvenida en el Index */
+body.theme-index .main-title {
     font-family: "Roboto", sans-serif;
     font-weight: 900; 
     text-align: center;
     width: 100%;
     display: block;
-    font-size: clamp(2.5rem, 8vw, 4.5rem); 
-    margin: 60px 0 20px 0;
-    letter-spacing: -2px;
+    
+    /* Tamaño Pro: Grande y responsivo */
+    font-size: clamp(3rem, 10vw, 5.5rem); 
+    
+    /* Espaciado y Margen */
+    margin: 80px 0 40px 0;
+    letter-spacing: -2px; /* Efecto compacto elegante */
     text-transform: uppercase;
-    color: #ffffff; /* Solo para la página principal */
+    
+    /* Color blanco con sombra para legibilidad sobre el fondo azul oscuro */
+    color: #ffffff; 
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
-/* 3. ESTILOS PARA LECCIONES (Texto Oscuro para Lectura) */
+/* ==========================================================================
+   3. ESTILOS PARA LAS LECCIONES (v7.4 - Sistema Nervioso, etc.)
+   ========================================================================== */
 
-/* Título de Introducción (H1) */
+/* Título de Introducción (H1 dentro de la lección) */
 .lesson-main-section .section-title {
     font-family: "Roboto", sans-serif;
     font-weight: 900;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    color: #1B5E20; /* Verde Biología */
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: #1B5E20; /* Verde Biología predeterminado */
     text-align: center;
     text-transform: uppercase;
-    margin-bottom: 10px;
+    margin-bottom: 25px;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
 }
 
-/* Títulos de Secciones (H2) */
+/* Títulos de Temas (H2 dentro de la lección) */
 .lesson-content-section .section-title {
     font-family: "Roboto", sans-serif;
     font-weight: 700;
-    font-size: 2rem;
-    color: #333333; /* Gris oscuro, no blanco */
-    margin-top: 40px;
+    font-size: 2.2rem;
+    color: #2c3e50;
     margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #e0e0e0;
+    letter-spacing: -0.5px;
 }
 
-/* Contenido General (Párrafos, Listas, Viñetas) */
-.section-text {
-    color: #444444; /* Color base oscuro para todo el bloque */
-}
-
-.section-text p, 
-.section-text li {
+/* Cuerpo de Texto - La clave del diseño minimalista */
+.section-text p {
     font-family: "Roboto", sans-serif;
     font-weight: 400;
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: #444444; /* Asegura que las listas no sean blancas */
-    margin-bottom: 1rem;
+    font-size: 1.2rem;   /* Tamaño optimizado para lectura larga */
+    line-height: 1.8;   /* Interlineado amplio para que el texto "respire" */
+    color: #34495e;     /* Gris azulado suave */
+    margin-bottom: 1.8rem;
     text-align: justify;
 }
 
-/* Subtítulos internos (H3 y H4) */
+/* Subtítulos Internos (H3 y H4) */
 .section-text h3 {
     font-family: "Roboto", sans-serif;
     font-weight: 700;
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     color: #1B5E20;
-    margin: 25px 0 15px 0;
+    margin: 40px 0 20px 0;
 }
 
-/* Estilo para las viñetas y números */
-.section-text ul, .section-text ol {
-    margin-bottom: 1.5rem;
-    padding-left: 25px;
-    color: #444444; /* Asegura que el punto/número sea visible */
+.section-text h4 {
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
 }
 
+/* Resaltado de conceptos (Strong) */
 .section-text strong {
     font-weight: 700;
-    color: #000000;
+    color: #1B5E20; /* Verde para destacar términos clave */
 }
 
-/* Ajuste para temas claros del contenedor */
-.theme-biology .main-title {
+/* Listas y Viñetas */
+.section-text ul, .section-text ol {
+    margin-bottom: 2rem;
+    padding-left: 30px;
+}
+
+.section-text li {
+    font-family: "Roboto", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #34495e;
+    margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   4. BLOQUES DE EVALUACIÓN Y NOTAS
+   ========================================================================== */
+
+.evaluation-box {
+    background: #fdf2f2;
+    border-left: 5px solid #e74c3c;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.info-block h4 {
     color: #1B5E20;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding-bottom: 5px;
 }

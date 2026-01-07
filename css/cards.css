@@ -1,67 +1,99 @@
 /* root/css/cards.css */
-.discipline-cards {
+
+/* 1. CONTENEDOR DE TARJETAS (Actualizado v7.6)
+   Controla el centrado y el comportamiento del grupo de tarjetas.
+*/
+.discipline-cards, 
+.lesson-cards {
     display: flex;
-    justify-content: center;
+    justify-content: center; /* Centra las tarjetas en la página */
+    align-items: stretch;    /* Reto v7.6: Hace que todas midan lo mismo de alto */
     gap: 40px;
     padding: 60px 20px;
-    flex-wrap: wrap;
+    flex-wrap: wrap;        /* Permite que bajen a la siguiente fila en móviles */
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
+/* 2. DISEÑO DE LA TARJETA (Estructura Pro) */
 .creative-card {
     background: #ffffff;
     width: 320px;
     border-radius: 30px;
-    border-bottom-left-radius: 80px; /* Recorte suave del video */
+    border-bottom-left-radius: 80px; /* Diseño característico v7.4 */
     padding: 40px 30px;
     display: flex;
-    flex-direction: column;
-    align-items: center; /* Centra todo */
+    flex-direction: column;  /* Alinea el contenido de arriba a abajo */
+    align-items: center; 
     text-align: center;
-    transition: 0.4s;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    flex: 0 1 320px;        /* Evita que se deformen, base de 320px */
 }
 
 .creative-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-12px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
 }
 
+/* 3. ICONOS (Círculo superior) */
 .icon-box {
     width: 90px;
     height: 90px;
-    background: var(--accent);
+    background: var(--accent); /* Toma el color de data-disciplinas o temas */
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 3rem;
     color: #fff;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    flex-shrink: 0; /* Evita que el icono se aplaste si hay mucho texto */
+}
+
+/* 4. CONTENIDO INTERNO (El secreto del centrado vertical) */
+.creative-card .content {
+    flex-grow: 1;           /* Obliga al contenedor de texto a ocupar el espacio */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }
 
 .creative-card h3 {
-    font-size: 1.6rem;
-    color: #333;
-    margin-bottom: 10px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-transform: uppercase;
 }
 
 .creative-card p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
     color: #666;
+    line-height: 1.6;
     margin-bottom: 25px;
-    line-height: 1.5;
+    flex-grow: 1;           /* Empuja el botón hacia abajo si el texto es corto */
 }
 
+/* 5. BOTÓN (Alineación constante) */
 .btn-more {
     display: inline-block;
-    padding: 12px 40px;
+    padding: 12px 35px;
     background: var(--accent);
-    color: #fff !important;
+    color: white;
     text-decoration: none;
     font-weight: 700;
     border-radius: 50px;
     transition: 0.3s;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-top: auto;       /* Garantiza que el botón se pegue al fondo de la tarjeta */
 }
 
 .btn-more:hover {
-    background: #333;
-    transform: scale(1.1);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }

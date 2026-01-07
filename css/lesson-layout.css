@@ -1,57 +1,121 @@
 /* root/css/lesson-layout.css */
 
-/* Expandimos el contenedor principal del 85% al 95% para aprovechar los bordes */
+:root {
+    --bg-color: #f0f4f3;        /* Gris verdoso muy suave para el fondo */
+    --card-bg: #ffffff;         /* Blanco puro para las tarjetas */
+    --accent-dark: #1B5E20;     /* Verde bosque profundo */
+    --accent-soft: #e8f5e9;     /* Verde muy pálido para contrastes */
+    --text-main: #2c3e50;       /* Gris azulado oscuro para el texto */
+    --shadow: 0 10px 25px rgba(0,0,0,0.05);
+    --border-radius: 16px;
+}
+
+body {
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Contenedor Maestro */
 .lesson-wrapper {
     display: flex;
-    width: 95%; 
-    max-width: 1600px; /* Límite para que no se deforme en monitores ultra-wide */
-    margin: 20px auto;
-    gap: 25px;
+    justify-content: center;
     align-items: flex-start;
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 20px;
+    gap: 30px;
 }
 
-/* Sidebar: 15% real */
+/* --- SIDEBAR ELEGANTE (20%) --- */
 .lesson-sidebar {
-    width: 15%; 
+    width: 250px;
     position: sticky;
-    top: 100px;
-    background: white;
-    padding: 20px;
-    border-radius: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    border: 1px solid #eef2f3;
+    top: 100px; /* Ajustar según la altura de tu Navbar */
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
 }
 
-/* Área de Secciones: 85% real y con padding interno para que el texto no toque bordes */
+/* --- ÁREA DE CONTENIDO (80%) --- */
 .sections-area {
-    width: 85%;
-    background: white;
-    padding: 50px; /* Espacio interno de lujo */
-    border-radius: 25px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 50px;
+    gap: 50px; /* Espacio generoso entre temas */
+    padding-bottom: 100px;
 }
 
-/* Ajuste para que las imágenes o bloques no se desborden */
-.section-content img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 15px;
-    margin: 20px 0;
+/* --- TARJETAS DE SECCIÓN --- */
+.lesson-main-section, 
+.lesson-content-section {
+    background: var(--card-bg);
+    padding: 50px 70px; /* Padding generoso para que el texto "respire" */
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 850px; /* Ancho máximo para una lectura óptima */
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
 }
 
-/* Responsivo */
-@media (max-width: 1200px) {
+/* Detalle elegante: Línea superior en la Introducción */
+.lesson-main-section {
+    border-top: 10px solid var(--accent-dark);
+}
+
+/* Detalle elegante: Borde lateral en las Secciones de estudio */
+.lesson-content-section {
+    border-left: 6px solid var(--accent-dark);
+}
+
+/* --- BLOQUES DE INFORMACIÓN (Tarjetas internas) --- */
+.info-block {
+    background-color: var(--accent-soft);
+    border-radius: 12px;
+    padding: 30px;
+    margin: 30px 0;
+    border: 1px solid rgba(27, 94, 32, 0.1);
+    position: relative;
+}
+
+.info-block::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 4px;
+    background: var(--accent-dark);
+    border-radius: 0 4px 4px 0;
+}
+
+/* --- RESPONSIVIDAD --- */
+@media (max-width: 1024px) {
     .lesson-wrapper {
-        width: 98%;
         flex-direction: column;
+        align-items: center;
     }
-    .lesson-sidebar, .sections-area {
+
+    .lesson-sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+        margin-bottom: 20px;
+    }
+
+    .sections-area {
         width: 100%;
     }
-    .sections-area {
-        padding: 30px 20px;
+
+    .lesson-main-section, 
+    .lesson-content-section {
+        padding: 30px;
     }
 }

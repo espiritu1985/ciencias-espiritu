@@ -1,26 +1,64 @@
 /* root/css/img-styles.css */
 
-/* Contenedor de la imagen en la sección principal */
-.lesson-main-section .section-image {
+/* 1. CONTENEDOR DE IMAGEN */
+.section-image {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    margin: 30px 0;
-}
-
-/* La imagen específica del H1 */
-.lesson-main-section .section-image img {
-    height: 5cm;      /* Altura fija solicitada */
-    width: auto;      /* Mantiene la proporción para no distorsionar */
+    justify-content: center;
+    margin: 40px 0;
+    padding: 20px;
+    background-color: #fcfcfc; /* Fondo casi blanco para resaltar la imagen */
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    object-fit: contain; /* Asegura que la imagen quepa bien en el área */
+    border: 1px inset rgba(0,0,0,0.02);
 }
 
-/* Estilo para imágenes de las secciones normales (opcional) */
+/* 2. ESTILO DE LA IMAGEN PRINCIPAL (H1) */
+/* Aplicamos tu requerimiento de 5cm de alto */
+.lesson-main-section .section-image img {
+    height: 5cm;
+    width: auto; /* Mantiene proporción */
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 3. ESTILO DE IMÁGENES EN SECCIONES (H2) */
 .lesson-content-section .section-image img {
     max-width: 100%;
     height: auto;
+    max-height: 400px; /* Evita que imágenes muy verticales rompan el scroll */
     border-radius: 8px;
-    margin: 15px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    cursor: zoom-in; /* Indica que se puede ver mejor */
+    transition: all 0.3s ease;
+}
+
+/* 4. EFECTOS HOVER (Interactividad Pro) */
+.section-image img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* 5. PIE DE FOTO (Opcional, por si añades descripción en el futuro) */
+.section-image::after {
+    content: attr(data-caption);
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    font-style: italic;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* 6. RESPONSIVIDAD PARA MÓVILES */
+@media (max-width: 768px) {
+    .lesson-main-section .section-image img {
+        height: 4cm; /* Un poco más pequeña en móviles */
+    }
+    
+    .section-image {
+        margin: 20px 0;
+        padding: 10px;
+    }
 }

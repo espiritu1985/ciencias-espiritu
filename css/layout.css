@@ -1,41 +1,48 @@
-/* root/css/layout.css */
+/* root/css/lesson-layout.css */
 
-/* Contenedor principal para limitar el ancho del contenido */
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    position: relative;
-    z-index: 1;
+body {
+    background-color: #f4f7f6; /* Un gris verdoso muy tenue */
 }
 
-/* SISTEMA DE ALINEACIÓN UNIVERSAL 
-   Se aplica a .discipline-cards (Index) y .lesson-cards (Biología/Física/Química)
-*/
-.discipline-cards, 
-.lesson-cards {
+.lesson-wrapper {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center; /* CENTRADO HORIZONTAL */
-    align-items: flex-start;
-    gap: 35px;               /* Espaciado entre tarjetas */
-    width: 100%;
-    padding: 40px 0;
-    margin: 0 auto;
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto;
+    gap: 40px;
 }
 
-/* Ajustes para Tablets y Móviles */
-@media (max-width: 1024px) {
-    .discipline-cards, 
-    .lesson-cards {
-        gap: 25px;
-    }
+/* Sidebar elegante */
+.lesson-sidebar {
+    width: 20%;
+    position: sticky;
+    top: 100px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }
 
-@media (max-width: 768px) {
-    .discipline-cards, 
-    .lesson-cards {
-        flex-direction: column;
-        align-items: center; /* Centrado en una sola columna */
-    }
+/* Área de secciones: Aquí está el truco de la elegancia */
+.sections-area {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Cada sección como una tarjeta minimalista */
+.lesson-content-section, .lesson-main-section {
+    background: #ffffff;
+    padding: 60px; /* Mucho espacio interno */
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    max-width: 900px; /* Limitamos el ancho para que el texto no sea eterno */
+    margin: 0 auto; /* Centramos la tarjeta en su área */
+}
+
+/* Línea decorativa lateral para secciones */
+.lesson-content-section {
+    border-left: 8px solid #1B5E20;
 }
