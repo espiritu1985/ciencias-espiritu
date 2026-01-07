@@ -1,0 +1,122 @@
+/* root/css/biologia/sistema-nervioso-styles.css */
+@import url("../navbar.css");
+
+:root {
+    --biology-gradient: linear-gradient(135deg, #1B5E20 0%, #43A047 100%);
+    --primary-green: #1B5E20;
+    --text-dark: #2d3436;
+}
+
+/* Forzar Fondo Blanco solo en esta página */
+body {
+    background-color: #ffffff !important;
+    color: var(--text-dark);
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+}
+
+/* Forzar Navbar Verde solo en esta página */
+.main-header {
+    background: var(--biology-gradient) !important;
+}
+
+.layout-wrapper {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 5%;
+    gap: 40px;
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary-green);
+    text-align: center;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+/* Sidebar */
+.sidebar-nav {
+    width: 280px;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 10px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.sidebar-link:hover {
+    background: #e8f5e9;
+    color: var(--primary-green);
+}
+
+/* Bloques de Lección */
+.lesson-container { flex: 1; }
+
+.lesson-block {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.block-header {
+    background: #fdfdfd;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+}
+
+.block-header h2 { font-size: 1.2rem; color: var(--primary-green); }
+
+.block-body { padding: 30px; }
+.collapsed .block-body { display: none; }
+
+.pro-list { list-style: none; padding-left: 0; margin-top: 10px; }
+.pro-list li { position: relative; padding-left: 20px; margin-bottom: 8px; }
+.pro-list li::before { content: '•'; position: absolute; left: 0; color: var(--primary-green); font-weight: bold; }
+
+/* Evaluación */
+.activity-box {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px dashed #ddd;
+    margin-top: 20px;
+}
+
+.matching-table { width: 100%; border-collapse: collapse; }
+.matching-row td { padding: 12px; border-bottom: 1px solid #eee; background: white; }
+
+.btn-submit-pro {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+@media (max-width: 1024px) {
+    .layout-wrapper { flex-direction: column; }
+    .sidebar-nav { width: 100%; position: static; }
+}

@@ -1,0 +1,34 @@
+/* root/css/biologia/biologia-styles.css */
+@import url("../navbar.css");
+@import url("../layout.css");
+
+/* Fondo claro para la página de temas */
+body {
+    background-color: #f4f7f6;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Color específico para el Navbar de Biología (Verde) */
+.main-header {
+    background: linear-gradient(135deg, #1B5E20 0%, #43A047 100%) !important;
+}
+
+/* Estilo del título con el color de la disciplina */
+.main-title {
+    color: #1B5E20;
+    text-align: center;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 900;
+    margin: 60px 0 20px 0;
+    text-transform: uppercase;
+}
+
+/* REGLA DE SOBREESCRITURA:
+   Aseguramos que las tarjetas en Biología tengan el tamaño correcto
+   sin definir un grid que rompa el centrado de layout.css
+*/
+.lesson-cards .creative-card {
+    flex: 0 1 320px; /* No crece, puede encoger, base de 320px */
+    min-width: 300px;
+}

@@ -1,0 +1,67 @@
+/* root/css/cards.css */
+.discipline-cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 60px 20px;
+    flex-wrap: wrap;
+}
+
+.creative-card {
+    background: #ffffff;
+    width: 320px;
+    border-radius: 30px;
+    border-bottom-left-radius: 80px; /* Recorte suave del video */
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra todo */
+    text-align: center;
+    transition: 0.4s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.creative-card:hover {
+    transform: translateY(-10px);
+}
+
+.icon-box {
+    width: 90px;
+    height: 90px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.creative-card h3 {
+    font-size: 1.6rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.creative-card p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.btn-more {
+    display: inline-block;
+    padding: 12px 40px;
+    background: var(--accent);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-more:hover {
+    background: #333;
+    transform: scale(1.1);
+}

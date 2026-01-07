@@ -1,0 +1,57 @@
+/* root/css/lesson-layout.css */
+
+/* Expandimos el contenedor principal del 85% al 95% para aprovechar los bordes */
+.lesson-wrapper {
+    display: flex;
+    width: 95%; 
+    max-width: 1600px; /* Límite para que no se deforme en monitores ultra-wide */
+    margin: 20px auto;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+/* Sidebar: 15% real */
+.lesson-sidebar {
+    width: 15%; 
+    position: sticky;
+    top: 100px;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eef2f3;
+}
+
+/* Área de Secciones: 85% real y con padding interno para que el texto no toque bordes */
+.sections-area {
+    width: 85%;
+    background: white;
+    padding: 50px; /* Espacio interno de lujo */
+    border-radius: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* Ajuste para que las imágenes o bloques no se desborden */
+.section-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+/* Responsivo */
+@media (max-width: 1200px) {
+    .lesson-wrapper {
+        width: 98%;
+        flex-direction: column;
+    }
+    .lesson-sidebar, .sections-area {
+        width: 100%;
+    }
+    .sections-area {
+        padding: 30px 20px;
+    }
+}

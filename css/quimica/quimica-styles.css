@@ -1,0 +1,23 @@
+/* root/css/quimica/quimica-styles.css */
+@import url("../navbar.css");
+@import url("../layout.css");
+
+body {
+    background-color: #fff8f1; /* Fondo con un toque cálido */
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+.main-title {
+    color: #E65100;
+    text-align: center;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 900;
+    margin: 60px 0 20px 0;
+    text-transform: uppercase;
+}
+
+.lesson-cards .creative-card {
+    flex: 0 1 320px;
+    min-width: 300px;
+}

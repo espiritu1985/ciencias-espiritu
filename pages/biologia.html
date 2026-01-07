@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biología | Ciencias Espíritu</title>
+    <link rel="icon" href="../assets/icons/radioactivity.png" type="image/png">
+    
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/biologia/biologia-styles.css">
+</head>
+<body class="theme-biology">
+    <header class="main-header">
+        <!-- <nav class="navbar">
+            <div class="nav-logo">🧠 CIENCIAS<b>ESPÍRITU</b></div>
+            <button class="menu-toggle" id="mobile-menu-btn">☰</button>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                <li><a href="biologia.html" class="nav-link">Biología</a></li>
+                <li><a href="fisica.html" class="nav-link">Fisica</a></li>
+                <li><a href="quimica.html" class="nav-link">Química</a></li>
+            </ul>
+        </nav> -->
+    </header>
+
+    <main>
+        <h1 class="main-title">TEMARIO DE BIOLOGÍA</h1>
+        
+        <section class="lesson-cards"></section>
+    </main>
+
+    <script type="module" src="../js/biologia/biologia-logic.js"></script>
+    <script>
+        // Resaltar link activo
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (window.location.href.includes(link.getAttribute('href'))) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* root/css/img-styles.css */
+
+/* Contenedor de la imagen en la sección principal */
+.lesson-main-section .section-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+}
+
+/* La imagen específica del H1 */
+.lesson-main-section .section-image img {
+    height: 5cm;      /* Altura fija solicitada */
+    width: auto;      /* Mantiene la proporción para no distorsionar */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    object-fit: contain; /* Asegura que la imagen quepa bien en el área */
+}
+
+/* Estilo para imágenes de las secciones normales (opcional) */
+.lesson-content-section .section-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 15px 0;
+}

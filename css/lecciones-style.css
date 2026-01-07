@@ -1,0 +1,75 @@
+/* root/css/lecciones-style.css */
+
+/* Contenedor centralizado y legible */
+.lesson-container {
+    max-width: 850px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    color: #2c3e50;
+    line-height: 1.8;
+}
+
+/* Tipografía de títulos */
+.lesson-header h1 {
+    font-size: 3.5rem;
+    color: #1B5E20; /* Color Biología */
+    margin: 10px 0;
+    line-height: 1.1;
+}
+
+.breadcrumb {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #43A047;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Bloques de contenido */
+.content-block {
+    margin-top: 40px;
+}
+
+.content-block h2 {
+    font-size: 1.8rem;
+    border-left: 6px solid #1B5E20;
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+/* Botón de regreso */
+.btn-back {
+    display: inline-block;
+    margin-top: 50px;
+    padding: 12px 25px;
+    background: #1B5E20;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-back:hover {
+    background: #43A047;
+    transform: translateX(-5px);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .lesson-container {
+        margin: 0;
+        border-radius: 0;
+        padding: 30px 20px;
+    }
+    .lesson-header h1 { font-size: 2.5rem; }
+}

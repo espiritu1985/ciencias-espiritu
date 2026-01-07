@@ -1,0 +1,86 @@
+/* root/css/tipografia.css */
+
+/* 1. IMPORTACIÓN DE FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+/* 2. ESTILOS GLOBALES DEL INDEX (Texto Blanco) */
+/* Usamos un selector más específico para que el blanco NO afecte a las lecciones */
+body.index-page .main-title {
+    font-family: "Roboto", sans-serif;
+    font-weight: 900; 
+    text-align: center;
+    width: 100%;
+    display: block;
+    font-size: clamp(2.5rem, 8vw, 4.5rem); 
+    margin: 60px 0 20px 0;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: #ffffff; /* Solo para la página principal */
+}
+
+/* 3. ESTILOS PARA LECCIONES (Texto Oscuro para Lectura) */
+
+/* Título de Introducción (H1) */
+.lesson-main-section .section-title {
+    font-family: "Roboto", sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #1B5E20; /* Verde Biología */
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* Títulos de Secciones (H2) */
+.lesson-content-section .section-title {
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: #333333; /* Gris oscuro, no blanco */
+    margin-top: 40px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+/* Contenido General (Párrafos, Listas, Viñetas) */
+.section-text {
+    color: #444444; /* Color base oscuro para todo el bloque */
+}
+
+.section-text p, 
+.section-text li {
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #444444; /* Asegura que las listas no sean blancas */
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+/* Subtítulos internos (H3 y H4) */
+.section-text h3 {
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #1B5E20;
+    margin: 25px 0 15px 0;
+}
+
+/* Estilo para las viñetas y números */
+.section-text ul, .section-text ol {
+    margin-bottom: 1.5rem;
+    padding-left: 25px;
+    color: #444444; /* Asegura que el punto/número sea visible */
+}
+
+.section-text strong {
+    font-weight: 700;
+    color: #000000;
+}
+
+/* Ajuste para temas claros del contenedor */
+.theme-biology .main-title {
+    color: #1B5E20;
+}
